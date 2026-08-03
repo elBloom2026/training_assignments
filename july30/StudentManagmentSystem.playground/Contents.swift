@@ -1,13 +1,7 @@
-class Student {
+struct Student {
     let id: Int
     let name: String
     var mark: Float
-    
-    init(id: Int, name: String, mark: Float) {
-        self.id = id
-        self.name = name
-        self.mark = mark
-    }
     
     func printStudent() {
         print("\(id) \(name) \(mark)")

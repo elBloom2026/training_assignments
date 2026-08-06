@@ -23,6 +23,8 @@ struct ProductList: View {
             ProductPage(product: product)
         }
     }
+        
+    
 }
 
 #Preview {

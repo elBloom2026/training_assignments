@@ -37,6 +37,8 @@ struct ContentView: View {
                 switch route {
                 case .productList:
                     ProductList()
+                case .productDetails(let product):
+                    ProductPage(product: product)
                 }
             }
             

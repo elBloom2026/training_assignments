@@ -14,7 +14,8 @@ struct QuickActions: View {
     var body: some View {
         LazyVGrid(columns: columns, spacing: 12) {
             ForEach(quickActions, id: \.self) { quickAction in
-                VStack {                Image(systemName: quickAction.icon)
+                VStack {
+                    Image(systemName: quickAction.icon)
                         .resizable()
                         .icon(color: quickAction.iconColor)
                     Text(quickAction.name)

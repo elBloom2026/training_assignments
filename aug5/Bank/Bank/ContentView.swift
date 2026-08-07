@@ -8,19 +8,22 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var path = NavigationPath()
     @State var name = ""
-    @State var isLoggedIn = false
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             VStack {
                 TextField("Name", text: $name)
                 Button("Login") {
-                    isLoggedIn = true
+                    path.append(Route.home)
                 }
             }
             .padding()
-            .navigationDestination(isPresented: $isLoggedIn) {
-                HomeScreen(name: name)
+            .navigationDestination(for: Route.self) { route in
+                switch route {
+                case .home:
+                    HomeScreen(name: name)
+                }
             }
         }
         

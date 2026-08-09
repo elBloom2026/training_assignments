@@ -9,6 +9,10 @@ import SwiftUI
 
 struct ProductPage: View {
     let product: Product
+    @StateObject private var cartLogic = CartLogic.shared
+    @StateObject private var productLogic = ProductLogic()
+    @Environment(\.dismiss) var dismiss
+    
     var body: some View {
         VStack {
             HStack {
@@ -25,6 +29,7 @@ struct ProductPage: View {
                         .bold()
                     Text("$\(product.price, specifier: "%.2f")")
                         .font(.title2)
+                        .foregroundStyle(.blue)
                         .bold()
                 }
                 .padding()
@@ -58,7 +63,28 @@ struct ProductPage: View {
                     RoundedRectangle(cornerRadius: 16)
                         .stroke(Color.black, lineWidth: 0.4)
                 )
+            HStack {
+                Text("Quantity")
+                Spacer()
+                ModifyQuantity(productId: product.id, increment: {
+                    productLogic.increment()
+                }, decrement: {
+                    productLogic.decrement()
+                }, value: Binding(
+                    get: {
+                        productLogic.quantity
+                    },
+                    set: { newValue in
+                        productLogic.quantity = newValue
+                    }))                
+            }
+            .padding()
             
+            Button("Add to Cart") {
+                cartLogic.addProduct(product.id, quantity: productLogic.quantity)
+                dismiss()
+            }
+            .filledButton()
             
             
         }

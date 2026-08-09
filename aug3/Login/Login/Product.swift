@@ -11,9 +11,9 @@ import SwiftUI
 //name, icon, price, desc, rating
 
 struct Product: Identifiable, Hashable {
-    var id: Int
-    var name: String
-    var icon: String
+    let id: Int
+    let name: String
+    let icon: String
     let iconColor: Color
     let price: Double
     let desc: String

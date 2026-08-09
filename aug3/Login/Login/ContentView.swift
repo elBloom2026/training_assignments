@@ -8,38 +8,34 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State var username: String = ""
-    @State var password: String = ""
-    @State var errorMessage: String = ""
-    @State var loginButtonText: String = "Login"
-    @State var isLoggedIn: Bool = false
-    
-    @State private var navigationPath = NavigationPath()
+    @StateObject var loginLogic = LoginLogic()
+    @StateObject var routeLogic = RouteLogic.shared
+    @StateObject var cartLogic = CartLogic.shared
+
     var body: some View {
-        NavigationStack(path: $navigationPath) {
+        NavigationStack(path: $routeLogic.path) {
             VStack {
-                TextField("Username", text: $username)
-                SecureField("Password", text: $password)
-                Button(loginButtonText) {
-                    if username.isEmpty || password.isEmpty {
-                        errorMessage = "Please enter username and password"
-                    } else {
-                        loginButtonText = "Logging in..."
-                        errorMessage = ""
-                        navigationPath.append(Route.productList)
-                    }
+                TextField("Username", text: $loginLogic.username)
+                SecureField("Password", text: $loginLogic.password)
+                Button(loginLogic.loginButtonText) {
+                    loginLogic.login()
                 }
-                !errorMessage.isEmpty ? Text(errorMessage)
+                !loginLogic.errorMessage.isEmpty ? Text(loginLogic.errorMessage)
                     .foregroundStyle(.red): nil
             }
             .padding()
-            .navigationDestination(for: Route.self) { route in
-                switch route {
-                case .productList:
-                    ProductList()
-                case .productDetails(let product):
-                    ProductPage(product: product)
-                }
+            .navigationDestination(for: Route.self) { routeDestination in
+                routeLogic.view(for: routeDestination)
+                    .toolbar {
+                        ToolbarItem(placement: .navigationBarTrailing) {
+                            Button {
+                                routeLogic.move(to: .cart)
+                            } label: {
+                                Image(systemName: "cart")
+                            }
+                            .badge(cartLogic.getCount())
+                        }
+                    }
             }
             
         }

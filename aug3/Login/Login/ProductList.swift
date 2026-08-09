@@ -19,6 +19,7 @@ struct ProductList: View {
             }
         }
         .navigationTitle("Products")
+        
     }
         
     

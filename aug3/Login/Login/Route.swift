@@ -6,8 +6,13 @@
 //
 
 import Foundation
+import Combine
+import SwiftUI
 
 enum Route: Hashable {
     case productList
     case productDetails(Product)
+    case cart
+    case checkout
+    case placeOrder
 }

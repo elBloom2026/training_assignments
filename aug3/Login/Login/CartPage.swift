@@ -16,7 +16,8 @@ struct CartPage: View {
 }
 
 @ViewBuilder
-private func chooseView(cartLogic: CartLogic = CartLogic.shared) -> some View {
+private func chooseView() -> some View {
+    @StateObject var cartLogic: CartLogic = CartLogic.shared
     if cartLogic.cart.productIdsQuantities.isEmpty {
         EmptyCartView()
     } else {
